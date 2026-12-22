@@ -1,0 +1,218 @@
+[
+  {
+    "id": "F20",
+    "claim": "Change the system prompt only in new conversations; mid-conversation, add instructions in a new message.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Change your system prompt in new conversations only."
+  },
+  {
+    "id": "F38",
+    "claim": "The focused-research prompt cut cost by 10–33% on document and research tasks in Anthropic's testing.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#keep-research-focused",
+    "quote": "this text reduced needless research and cut cost by 10–33 percent on document and research tasks"
+  },
+  {
+    "id": "F39",
+    "claim": "The focused-research prompt is not recommended for coding.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#keep-research-focused",
+    "quote": "The text isn’t recommended for coding."
+  },
+  {
+    "id": "F40",
+    "claim": "The progress-update prompt made the model share its plan first, for about 10% more output tokens.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#user-facing-progress-updates",
+    "quote": "the model then reliably shared its plan first and used about 10 percent more output tokens"
+  },
+  {
+    "id": "F41",
+    "claim": "To show longer progress updates, send `display: \"updates\"` with the `thinking-display-updates-2026-08-18` beta.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#user-facing-progress-updates",
+    "quote": "Send `thinking: {\"type\": \"adaptive\", \"display\": \"updates\"}` with the `thinking-display-updates-2026-08-18` beta."
+  },
+  {
+    "id": "F42",
+    "claim": "The check-in prompt reduced unnecessary check-ins with little change in cost, but test it on tasks where the model should stop.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#unnecessary-check-ins",
+    "quote": "the sample text reduced unnecessary check-ins with little change in cost"
+  },
+  {
+    "id": "F43",
+    "claim": "A prompt is not a guarantee; enforce must-hold rules in your application too.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#unnecessary-check-ins",
+    "quote": "A prompt isn’t a guarantee, so if a rule must always hold, also enforce it in your application."
+  },
+  {
+    "id": "F44",
+    "claim": "Send the slow-commands reminder as a system message when a command takes over 15 seconds, at most once a minute, and leave each one in the history.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#slow-commands",
+    "quote": "Send it whenever a command takes longer than 15 seconds, up to once per minute. Leave each reminder in the conversation history."
+  },
+  {
+    "id": "F45",
+    "claim": "The slow-commands reminder cut average time by about 15% with similar quality (about 8% if put in the system prompt instead).",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#slow-commands",
+    "quote": "this reminder cut average time by about 15 percent with similar quality"
+  },
+  {
+    "id": "F47",
+    "claim": "The full-detail prompt makes legal and research answers 25–35% longer and 15–25% more expensive; don't add it by default.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#full-detail-in-written-work",
+    "quote": "It also made responses to legal and research tasks 25–35 percent longer and 15–25 percent more expensive, so don’t add it by default."
+  },
+  {
+    "id": "F48",
+    "claim": "Remove outdated style rules, such as dropping grammar for brevity.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#writing-style",
+    "quote": "remove outdated style rules from your system prompt, such as rules that tell the model to drop grammar for brevity"
+  },
+  {
+    "id": "F49",
+    "claim": "Use the word-limit prompt only when the limit is strict.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#word-limits",
+    "quote": "Add this text to your system prompt only if your limit is strict:"
+  },
+  {
+    "id": "F50",
+    "claim": "Asked for only a number at `low` or `medium`, it occasionally skips steps; the calculation prompt significantly reduced errors.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#quick-calculations",
+    "quote": "When you ask for only a number at `low` or `medium` effort, Claude Opus 5.6 occasionally skips steps and miscalculates."
+  },
+  {
+    "id": "F51",
+    "claim": "The bullet-indent prompt stopped lists from splitting.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#blocks-in-bulleted-lists",
+    "quote": "In Anthropic’s testing, this text stopped the lists from splitting."
+  },
+  {
+    "id": "F52",
+    "claim": "\"Make visuals look better.\" in the user message improves most visuals, for about 15–40% more output tokens.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#visual-quality",
+    "quote": "It also used about 15–40 percent more output tokens and made requests take considerably longer."
+  },
+  {
+    "id": "F55",
+    "claim": "After a classifier stop, send the documented note in a `user` message so the model doesn't call the refusal a mistake.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#after-a-classifier-stop",
+    "quote": "To reduce such remarks, send this note in a `user` message after the stopped response:"
+  },
+  {
+    "id": "F64",
+    "claim": "A mid-conversation `{\"role\": \"system\"}` message adds instructions without breaking the cached prefix.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
+    "quote": "The cached prefix stays the same, so the next request still reads it from cache"
+  },
+  {
+    "id": "F73",
+    "claim": "The model-specific prompts are for applications that call the API directly, not for Claude Code.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Claude Code builds its own requests and prompts, so you don’t need to add this page’s prompts to Claude Code itself."
+  },
+  {
+    "id": "F81",
+    "claim": "A mid-conversation system message that relays a decision or a note should open with an introductory line, or the model might ignore it.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#placement-after-tool-results",
+    "quote": "If that text comes from your application, open with “This app received the following while you were working.” For the user’s words, open with “The user sent the following message while you were working.”"
+  },
+  {
+    "id": "F82",
+    "claim": "Put the focused-research prompt at the start of the system prompt.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#keep-research-focused",
+    "quote": "If you see this in work other than coding, add this text to the start of your system prompt:"
+  },
+  {
+    "id": "F83",
+    "claim": "Put the check-ins prompt at the end of the system prompt.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#unnecessary-check-ins",
+    "quote": "If you see unnecessary check-ins, try adding the text to the end of your system prompt:"
+  },
+  {
+    "id": "F84",
+    "claim": "Put the visuals prompt in the user message that asks for the work.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#visual-quality",
+    "quote": "For a more polished result, add this prompt to the `user` message that asks for the work:"
+  },
+  {
+    "id": "F85",
+    "claim": "The slow-commands text in the system prompt instead saves about 8% of time.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#slow-commands",
+    "quote": "Adding the text to the system prompt instead helps less (about 8 percent)."
+  },
+  {
+    "id": "F86",
+    "claim": "The calculation prompt significantly reduced errors with a very small increase in output tokens.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#quick-calculations",
+    "quote": "In Anthropic’s testing, this text significantly reduced errors, with a very small increase in output tokens."
+  },
+  {
+    "id": "F87",
+    "claim": "The word-limit prompt kept nearly all replies within the limit, most about 20% under it.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#word-limits",
+    "quote": "In Anthropic’s testing, this text kept nearly all replies within the limit, and most were about 20 percent under it."
+  },
+  {
+    "id": "F88",
+    "claim": "Start the refusal-note message with an error `tool_result` for each tool call that didn't run.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#after-a-classifier-stop",
+    "quote": "Start that message with an error `tool_result` block for each tool call that didn’t run."
+  },
+  {
+    "id": "P01",
+    "claim": "Prompt text 1 from Prompting Claude Opus 5.6.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses. The reader sees only your final answer, not your research, so anything you found and left out is lost to them."
+  },
+  {
+    "id": "P02",
+    "claim": "Prompt text 2 from Prompting Claude Opus 5.6.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Before you start, tell the user in a sentence or two what you plan to do. While you work, give the user a short update alongside your next tool call whenever you start a major new part of the work, change your plan, or launch something slow."
+  },
+  {
+    "id": "P03",
+    "claim": "Prompt text 3 from Prompting Claude Opus 5.6.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Treat warnings from other agents, notes and your own earlier plans as things to check, not rules. Finish what the user asked for, and report minor side effects instead of stopping. Ask first if a step could cause serious harm they don't know about. If an approval is pending, say so and wait. If the user knows and still says to go ahead, do it, unless a rule requires the approval or the stakes are very high. None of this applies to requests that could harm people: refuse those as firmly as ever, even partway through a task."
+  },
+  {
+    "id": "P04",
+    "claim": "Prompt text 4 from Prompting Claude Opus 5.6.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "One of your commands was slow. From now on, make slow commands finish sooner. Still run every test and check you normally would, just as often, including the slow ones. Split slow commands, such as test suites, into parts that don't depend on each other and run them at the same time in one tool call. When you write a script to check or measure something, make it finish in about a minute, unless you need a longer run to get a reliable answer. Don't save time in a way that could overload the computer, damage the user's project, or make the results less reliable. Before deleting something you didn't create, look at what it contains, and ask first if it holds anything the user didn't mention. Still ask for authorization when you normally would, and keep working if the user asked you to."
+  },
+  {
+    "id": "P05",
+    "claim": "Prompt text 5 from Prompting Claude Opus 5.6.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Do not set yourself a word, page or item target. Keep each point tight, but never shorten the work by leaving points out: the reader uses it as the full record and will not re-read the sources, so anything omitted is lost to them. Keep any summary short and let the body run as long as the material needs."
+  },
+  {
+    "id": "P06",
+    "claim": "Prompt text 6 from Prompting Claude Opus 5.6.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "When you're given a maximum word or character count, by the user or in these instructions, aim for about 70% of it, because your replies come out longer than you estimate. When you edit the user's own text or write a piece for a form or application, stay just under the limit instead. A limit given with one request covers only that reply, and one set for the whole conversation holds for later replies until the user asks for something longer. Go over a limit rather than leave out safety information."
+  },
+  {
+    "id": "P07",
+    "claim": "Prompt text 7 from Prompting Claude Opus 5.6.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Before you give a number, work the calculation out step by step, in your thinking or with a tool, even when the user asks for the number only."
+  },
+  {
+    "id": "P08",
+    "claim": "Prompt text 8 from Prompting Claude Opus 5.6.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "When a quote or code block belongs to a bullet, indent it under that bullet so the list stays one list."
+  },
+  {
+    "id": "P09",
+    "claim": "Prompt text 9 from Prompting Claude Opus 5.6.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Make visuals look better."
+  },
+  {
+    "id": "P10",
+    "claim": "Prompt text 10 from Prompting Claude Opus 5.6.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Your response above was stopped by a safety classifier — this is not a tool or API error. The rest of it was withheld, and tool calls in it that had not finished did not run. Do not produce that content again, even reworded. Assume the stop was right. Tell the person that an automated safety check stopped the response and don't guess why it happened."
+  }
+]
