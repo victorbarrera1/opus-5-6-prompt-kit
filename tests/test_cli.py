@@ -33,3 +33,12 @@ def test_check_flags_style_rules(tmp_path):
     bad.write_text("Drop grammar to save tokens.")
     assert main(["check", str(good)]) == 0
     assert main(["check", str(bad)]) == 1
+
+
+def test_check_flags_scheduled_status_messages(tmp_path, capsys):
+    prompt = tmp_path / "system.txt"
+    prompt.write_text("Post a status update after every tool call.")
+    assert main(["check", str(prompt)]) == 1
+    out = capsys.readouterr().out
+    assert "status messages on a schedule" in out
+    assert "progress-updates" in out
