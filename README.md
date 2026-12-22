@@ -20,7 +20,7 @@ This kit keeps the exact text, the place and the trade-off together, and builds 
 | -- | ----------- | ----- | ----------------------------- |
 | `research-focus` | An agent with search or document tools reads more than the task needs (not for coding). | Start of system prompt | Cut cost by 10–33% on document and research tasks; slightly lower scores on web research and workflow evaluations. |
 | `progress-updates` | A coding agent starts calling tools before it tells the user its plan. | System prompt | The model reliably shared its plan first, using about 10% more output tokens. |
-| `check-ins` | An agent pauses over minor side effects or treats another agent's warning as a rule. | End of system prompt | Fewer unnecessary check-ins with little change in cost; slightly more likely to skip some instructions. |
+| `check-ins` | An agent pauses over minor side effects or treats another agent's warning as a rule. | End of system prompt | Fewer unnecessary check-ins with little change in cost, but less likely to follow some system prompt and tool instructions. |
 | `slow-commands` | Tests, builds or scripts make tasks slow. | System message after tool results | Cut average time by about 15% with similar quality and slightly higher cost (about 8% if put in the system prompt instead). |
 | `full-detail` | Written work such as a legal review leaves out detail you need. | System prompt | More complete legal work; answers 25–35% longer and 15–25% more expensive. |
 | `word-limits` | Replies go over a strict word or character limit. | System prompt | Nearly all replies stayed within the limit, most about 20% under it. |
@@ -47,7 +47,7 @@ opus-prompt-kit list                         # every snippet and where it goes
 opus-prompt-kit show research-focus          # text, effect, caveats and source
 opus-prompt-kit compose research-focus check-ins --base system.txt > new-system.txt
 opus-prompt-kit relay "The deploy was approved." --source app   # mid-conversation system message
-opus-prompt-kit check system.txt             # flags rules that drop grammar for brevity
+opus-prompt-kit check system.txt             # flags grammar-dropping rules and forced status messages
 ```
 
 `compose` puts start snippets before your prompt and the others after it, and prints a warning
@@ -64,6 +64,17 @@ system_prompt = result.system
 messages.append(relay_message("The user approved the migration.", source="app"))
 ```
 
+## Moving from Opus 5.5
+
+Anthropic's advice is to keep the prompts you run on Opus 5.5 and change them only where you see
+a behavior the guide describes ([source](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)).
+So don't paste all ten snippets at once. In particular, `check-ins` made the model follow some
+system prompt and tool instructions less often in Anthropic's testing, so test it before you keep it.
+
+`opus-prompt-kit check` also flags status messages forced on a schedule, such as "after every three
+tool calls". The migration guide suggests the `progress-updates` snippet instead
+([source](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)).
+
 ## Rules worth knowing
 
 - Change the system prompt in new conversations only. Mid-conversation, add a system message
@@ -75,7 +86,7 @@ messages.append(relay_message("The user approved the migration.", source="app"))
 - `check` is a heuristic. It flags lines for you to review against the advice to remove outdated
   style rules ([source](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#writing-style)).
 
-All 36 facts used here are in [SOURCES.md](SOURCES.md).
+All 38 facts used here are in [SOURCES.md](SOURCES.md).
 
 ## Related
 
