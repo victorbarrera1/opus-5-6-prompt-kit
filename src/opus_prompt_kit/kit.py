@@ -107,3 +107,25 @@ def find_style_rules(prompt: str) -> list[tuple[int, str]]:
         if any(re.search(p, line, re.IGNORECASE) for p in STYLE_PATTERNS):
             found.append((number, line.strip()))
     return found
+
+
+NUMBER = r"(?:\d+|two|three|four|five|six|seven|eight|nine|ten|few)"
+SCHEDULE = re.compile(
+    rf"\bevery {NUMBER} (?:tool calls?|tool uses?|steps|actions|calls|turns)\b"
+    r"|\bafter (?:every|each) (?:single )?(?:tool call|tool use|step|action|call)\b",
+    re.IGNORECASE,
+)
+STATUS = re.compile(r"\b(?:status|update|updates|progress|report)\b", re.IGNORECASE)
+
+
+def find_scheduled_updates(prompt: str) -> list[tuple[int, str]]:
+    """Lines that look like status messages forced on a schedule.
+
+    Anthropic suggests prompting for progress updates instead. A heuristic: it only flags
+    candidates for you to review.
+    """
+    found = []
+    for number, line in enumerate(prompt.splitlines(), start=1):
+        if SCHEDULE.search(line) and STATUS.search(line):
+            found.append((number, line.strip()))
+    return found

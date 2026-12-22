@@ -8,7 +8,7 @@ import sys
 import textwrap
 from pathlib import Path
 
-from .kit import compose, find_style_rules, load_snippets, relay_message
+from .kit import compose, find_scheduled_updates, find_style_rules, load_snippets, relay_message
 
 
 def _list(_: argparse.Namespace) -> int:
@@ -56,13 +56,22 @@ def _relay(args: argparse.Namespace) -> int:
 
 
 def _check(args: argparse.Namespace) -> int:
-    found = find_style_rules(Path(args.file).read_text(encoding="utf-8"))
-    for number, line in found:
+    prompt = Path(args.file).read_text(encoding="utf-8")
+    style = find_style_rules(prompt)
+    schedule = find_scheduled_updates(prompt)
+    for number, line in style:
         print(f"{args.file}:{number}: possible outdated style rule: {line}")
-    if found:
+    if style:
         print("Anthropic suggests removing rules that tell the model to drop grammar for brevity.")
+    for number, line in schedule:
+        print(f"{args.file}:{number}: status messages on a schedule: {line}")
+    if schedule:
+        print(
+            "Anthropic suggests prompting for progress updates instead: opus-prompt-kit show progress-updates"
+        )
+    if style or schedule:
         return 1
-    print("✓ No outdated style rules found.")
+    print("✓ No outdated style rules or scheduled status messages found.")
     return 0
 
 
@@ -82,7 +91,9 @@ def main(argv: list[str] | None = None) -> int:
     relay.add_argument("text")
     relay.add_argument("--source", choices=["app", "user"], default="app")
     relay.set_defaults(func=_relay)
-    check = sub.add_parser("check", help="find outdated style rules in a system prompt")
+    check = sub.add_parser(
+        "check", help="find outdated style rules and scheduled status messages in a system prompt"
+    )
     check.add_argument("file")
     check.set_defaults(func=_check)
     args = parser.parse_args(argv)

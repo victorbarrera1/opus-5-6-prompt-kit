@@ -44,7 +44,7 @@
     "text_fact": "P03",
     "placement": "system_end",
     "when": "An agent pauses over minor side effects or treats another agent's warning as a rule.",
-    "effect": "Fewer unnecessary check-ins with little change in cost; slightly more likely to skip some instructions.",
+    "effect": "Fewer unnecessary check-ins with little change in cost, but less likely to follow some system prompt and tool instructions.",
     "caveats": [
       "Test it on tasks where the model should stop.",
       "A prompt is not a guarantee: enforce must-hold rules in your application."
