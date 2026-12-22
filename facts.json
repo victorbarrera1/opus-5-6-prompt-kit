@@ -220,5 +220,11 @@
     "claim": "Instead of forcing status messages on a schedule, prompt for progress updates.",
     "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
     "quote": "If you force status messages on a schedule, such as after every three tool calls,"
+  },
+  {
+    "id": "F111",
+    "claim": "Keep the prompts you run on Opus 5.5 and change them only where you see a behavior the guide describes.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Keep the prompts you run on Claude Opus 5.5, and change them only where you see a behavior that this guide describes."
   }
 ]
