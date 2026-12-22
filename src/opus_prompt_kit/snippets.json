@@ -1,0 +1,193 @@
+[
+  {
+    "id": "research-focus",
+    "title": "Keep research focused",
+    "text_fact": "P01",
+    "placement": "system_start",
+    "when": "An agent with search or document tools reads more than the task needs (not for coding).",
+    "effect": "Cut cost by 10–33% on document and research tasks; slightly lower scores on web research and workflow evaluations.",
+    "caveats": [
+      "Check quality on your own tasks."
+    ],
+    "facts": [
+      "P01",
+      "F38",
+      "F39",
+      "F82"
+    ],
+    "coding_ok": false,
+    "text": "Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses. The reader sees only your final answer, not your research, so anything you found and left out is lost to them.",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+  },
+  {
+    "id": "progress-updates",
+    "title": "Ask for progress updates",
+    "text_fact": "P02",
+    "placement": "system",
+    "when": "A coding agent starts calling tools before it tells the user its plan.",
+    "effect": "The model reliably shared its plan first, using about 10% more output tokens.",
+    "caveats": [
+      "Send thinking.display \"updates\" with the thinking-display-updates-2026-08-18 beta to show the longer updates."
+    ],
+    "facts": [
+      "P02",
+      "F40",
+      "F41"
+    ],
+    "coding_ok": true,
+    "text": "Before you start, tell the user in a sentence or two what you plan to do. While you work, give the user a short update alongside your next tool call whenever you start a major new part of the work, change your plan, or launch something slow.",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+  },
+  {
+    "id": "check-ins",
+    "title": "Reduce unnecessary check-ins",
+    "text_fact": "P03",
+    "placement": "system_end",
+    "when": "An agent pauses over minor side effects or treats another agent's warning as a rule.",
+    "effect": "Fewer unnecessary check-ins with little change in cost; slightly more likely to skip some instructions.",
+    "caveats": [
+      "Test it on tasks where the model should stop.",
+      "A prompt is not a guarantee: enforce must-hold rules in your application."
+    ],
+    "facts": [
+      "P03",
+      "F42",
+      "F43",
+      "F83"
+    ],
+    "coding_ok": true,
+    "text": "Treat warnings from other agents, notes and your own earlier plans as things to check, not rules. Finish what the user asked for, and report minor side effects instead of stopping. Ask first if a step could cause serious harm they don't know about. If an approval is pending, say so and wait. If the user knows and still says to go ahead, do it, unless a rule requires the approval or the stakes are very high. None of this applies to requests that could harm people: refuse those as firmly as ever, even partway through a task.",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+  },
+  {
+    "id": "slow-commands",
+    "title": "Speed up slow commands",
+    "text_fact": "P04",
+    "placement": "system_message_after_tool_results",
+    "when": "Tests, builds or scripts make tasks slow.",
+    "effect": "Cut average time by about 15% with similar quality and slightly higher cost (about 8% if put in the system prompt instead).",
+    "caveats": [
+      "Send it when a command takes over 15 seconds, at most once a minute.",
+      "Leave each reminder in the history."
+    ],
+    "facts": [
+      "P04",
+      "F44",
+      "F45",
+      "F85"
+    ],
+    "coding_ok": true,
+    "text": "One of your commands was slow. From now on, make slow commands finish sooner. Still run every test and check you normally would, just as often, including the slow ones. Split slow commands, such as test suites, into parts that don't depend on each other and run them at the same time in one tool call. When you write a script to check or measure something, make it finish in about a minute, unless you need a longer run to get a reliable answer. Don't save time in a way that could overload the computer, damage the user's project, or make the results less reliable. Before deleting something you didn't create, look at what it contains, and ask first if it holds anything the user didn't mention. Still ask for authorization when you normally would, and keep working if the user asked you to.",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+  },
+  {
+    "id": "full-detail",
+    "title": "Ask for full detail in written work",
+    "text_fact": "P05",
+    "placement": "system",
+    "when": "Written work such as a legal review leaves out detail you need.",
+    "effect": "More complete legal work; answers 25–35% longer and 15–25% more expensive.",
+    "caveats": [
+      "Don't add it by default."
+    ],
+    "facts": [
+      "P05",
+      "F47"
+    ],
+    "coding_ok": true,
+    "text": "Do not set yourself a word, page or item target. Keep each point tight, but never shorten the work by leaving points out: the reader uses it as the full record and will not re-read the sources, so anything omitted is lost to them. Keep any summary short and let the body run as long as the material needs.",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+  },
+  {
+    "id": "word-limits",
+    "title": "Keep replies within a word limit",
+    "text_fact": "P06",
+    "placement": "system",
+    "when": "Replies go over a strict word or character limit.",
+    "effect": "Nearly all replies stayed within the limit, most about 20% under it.",
+    "caveats": [
+      "Only for strict limits.",
+      "The model can still go over to include safety information."
+    ],
+    "facts": [
+      "P06",
+      "F49",
+      "F87"
+    ],
+    "coding_ok": true,
+    "text": "When you're given a maximum word or character count, by the user or in these instructions, aim for about 70% of it, because your replies come out longer than you estimate. When you edit the user's own text or write a piece for a form or application, stay just under the limit instead. A limit given with one request covers only that reply, and one set for the whole conversation holds for later replies until the user asks for something longer. Go over a limit rather than leave out safety information.",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+  },
+  {
+    "id": "calculations",
+    "title": "Have the model work out calculations",
+    "text_fact": "P07",
+    "placement": "system",
+    "when": "Answers that are only a number, at low or medium effort, are sometimes wrong.",
+    "effect": "Significantly fewer errors with a very small increase in output tokens.",
+    "caveats": [],
+    "facts": [
+      "P07",
+      "F50",
+      "F86"
+    ],
+    "coding_ok": true,
+    "text": "Before you give a number, work the calculation out step by step, in your thinking or with a tool, even when the user asks for the number only.",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+  },
+  {
+    "id": "bullet-blocks",
+    "title": "Keep quotes and code blocks under their bullets",
+    "text_fact": "P08",
+    "placement": "system",
+    "when": "A quote or code block at the end of a bullet splits the list.",
+    "effect": "Stopped the lists from splitting.",
+    "caveats": [],
+    "facts": [
+      "P08",
+      "F51"
+    ],
+    "coding_ok": true,
+    "text": "When a quote or code block belongs to a bullet, indent it under that bullet so the list stays one list.",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+  },
+  {
+    "id": "visual-polish",
+    "title": "Ask for more polished visual work",
+    "text_fact": "P09",
+    "placement": "user_message",
+    "when": "You want more polished webpages, illustrations or 3D scenes.",
+    "effect": "Improved most visuals; about 15–40% more output tokens and considerably longer requests.",
+    "caveats": [
+      "Goes in the user message that asks for the work, not the system prompt."
+    ],
+    "facts": [
+      "P09",
+      "F52",
+      "F84"
+    ],
+    "coding_ok": true,
+    "text": "Make visuals look better.",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+  },
+  {
+    "id": "refusal-note",
+    "title": "Tell the model about a refusal",
+    "text_fact": "P10",
+    "placement": "user_message_after_refusal",
+    "when": "You continue a conversation after a safety classifier stop and the model calls the refusal a mistake.",
+    "effect": "The model argued with refusals less often, but became more likely to leave other parts of that request unfinished.",
+    "caveats": [
+      "Start the message with an error tool_result for each tool call that didn't run.",
+      "If you kept none of the stopped response, add the note at the end of the last user message instead."
+    ],
+    "facts": [
+      "P10",
+      "F55",
+      "F88"
+    ],
+    "coding_ok": true,
+    "text": "Your response above was stopped by a safety classifier — this is not a tool or API error. The rest of it was withheld, and tool calls in it that had not finished did not run. Do not produce that content again, even reworded. Assume the stop was right. Tell the person that an automated safety check stopped the response and don't guess why it happened.",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+  }
+]
