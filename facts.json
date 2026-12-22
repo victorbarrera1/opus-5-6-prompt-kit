@@ -214,5 +214,11 @@
     "claim": "Prompt text 10 from Prompting Claude Opus 5.6.",
     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
     "quote": "Your response above was stopped by a safety classifier — this is not a tool or API error. The rest of it was withheld, and tool calls in it that had not finished did not run. Do not produce that content again, even reworded. Assume the stop was right. Tell the person that an automated safety check stopped the response and don't guess why it happened."
+  },
+  {
+    "id": "F115",
+    "claim": "Instead of forcing status messages on a schedule, prompt for progress updates.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "quote": "If you force status messages on a schedule, such as after every three tool calls,"
   }
 ]
